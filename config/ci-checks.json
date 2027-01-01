@@ -1215,7 +1215,8 @@
         "scripts/testing/test-phase0-obs-fixes.py",
         "scripts/testing/test-mcp-integrity-declarative.py",
         "scripts/testing/check-mcp-integrity.sh",
-        "scripts/testing/test-health-spider-deep-crawl.py"
+        "scripts/testing/test-health-spider-deep-crawl.py",
+        "scripts/testing/test-host-headroom-config.py"
       ],
       "needs": [
         "python3",
@@ -1389,7 +1390,8 @@
         "scripts/testing/test-codeql-workflow.py",
         "scripts/testing/test-phase0-obs-fixes.py",
         "scripts/testing/test-mcp-integrity-declarative.py",
-        "scripts/testing/test-health-spider-deep-crawl.py"
+        "scripts/testing/test-health-spider-deep-crawl.py",
+        "scripts/testing/test-host-headroom-config.py"
       ]
     },
     {
