@@ -13,9 +13,9 @@
 
   hardware.bluetooth.settings.LE = {
     MinConnectionInterval = lib.mkDefault 6;
-    MaxConnectionInterval = lib.mkDefault 9;
+    MaxConnectionInterval = lib.mkDefault 15;
     ConnectionLatency = lib.mkDefault 0;
-    ConnectionSupervisionTimeout = lib.mkDefault 400;
+    ConnectionSupervisionTimeout = lib.mkDefault 600;
   };
 
   boot.extraModprobeConfig = ''

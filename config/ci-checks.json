@@ -958,6 +958,7 @@
       "id": "tests-aq",
       "cmd": "scripts/testing/run-test-group.py tests-aq",
       "paths": [
+        "scripts/testing/test-bt-hud-poll-storm.py",
         "scripts/testing/test-codex-review-prompt-lint.py",
         "scripts/testing/test-supply-chain-hardening.py",
         ".github/instructions/nix.instructions.md",
@@ -1149,6 +1150,7 @@
         "nix/modules/services/voice-cockpit.nix",
         "nix/modules/hardware/device-firmware-workbench.nix",
         "nix/modules/hardware/system-maintenance-health.nix",
+        "scripts/system/ouros-quickshell-telemetry",
         "nix/modules/hardware/bluetooth-hid-stability.nix",
         "scripts/testing/test-momentum-api.py",
         "scripts/testing/test-voice-cockpit.py",
@@ -1216,6 +1218,7 @@
       ],
       "ci_workflow": ".github/workflows/test.yml#syntax",
       "tests": [
+        "scripts/testing/test-bt-hud-poll-storm.py",
         "scripts/testing/test-codex-review-prompt-lint.py",
         "scripts/testing/test-supply-chain-hardening.py",
         "scripts/testing/test-aq-help-center-sota.py",

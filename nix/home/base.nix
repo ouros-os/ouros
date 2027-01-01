@@ -828,8 +828,12 @@ in {
           }
         }
 
-        function refreshTelemetry() {
+        property bool pendingBtRefresh: false
+        function refreshTelemetry(refreshBt) {
+          if (refreshBt) pendingBtRefresh = true;
           if (!telemetryProc.running) {
+            telemetryProc.command = pendingBtRefresh ? [root.telemetryBin, "--refresh-bt"] : [root.telemetryBin];
+            pendingBtRefresh = false;
             telemetryProc.running = true;
           }
         }
@@ -1038,6 +1042,7 @@ in {
         Process {
           id: telemetryProc
           command: [root.telemetryBin]
+          onExited: if (root.pendingBtRefresh) root.refreshTelemetry(true)
           stdout: StdioCollector {
             onStreamFinished: {
               try {
@@ -1065,7 +1070,7 @@ in {
               var errLine = root.lastActionErr ? (" — " + root.lastActionErr.split("\n")[0].slice(0, 80)) : (" (exit " + exitCode + ")");
               root.actionStatus = "✕ " + root.pendingActionLabel + errLine;
             }
-            root.refreshTelemetry();
+            root.refreshTelemetry(actionProc.command[0] === "bluetoothctl");
           }
         }
 
