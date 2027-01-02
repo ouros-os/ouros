@@ -35,6 +35,8 @@ in {
       wantedBy = ["multi-user.target"];
       after = ["network.target"];
       environment = {
+        DASHBOARD_PORT = toString ports.commandCenterApi;
+        LLAMA_PORT = toString ports.llamaCpp;
         OUROS_REPO_ROOT = cfg.mcpServers.repoPath;
         AQ_USAGE_LEDGER = "${cfg.mcpServers.repoPath}/.agents/telemetry/aq-usage.jsonl";
         PYTHONPATH = "${cfg.mcpServers.repoPath}/scripts/ai";

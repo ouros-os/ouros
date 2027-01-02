@@ -1,0 +1,12 @@
+{
+  "append_checks": {
+    "tests-aq": {
+      "paths": [
+        "scripts/testing/test-ux-help-onboard-train.py"
+      ],
+      "tests": [
+        "scripts/testing/test-ux-help-onboard-train.py"
+      ]
+    }
+  }
+}

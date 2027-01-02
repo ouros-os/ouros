@@ -63,6 +63,11 @@ HELP_HTML_TEMPLATE = """<!DOCTYPE html>
   :root { --ink: oklch(93% .01 150); --accent: #10b981; --wash: #18251f; --canvas: #0a0c0a; color-scheme:dark; background:var(--canvas); }
   body { margin:0; color:var(--ink); font:17px/1.7 system-ui,sans-serif;
     display:grid; grid-template-columns:18rem minmax(0,46rem) 16rem; justify-content:center; }
+  header { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:1rem; padding:1rem; background:oklch(21% .02 160); }
+  body { font-variant-numeric:tabular-nums; }
+  #onboarding { background:oklch(24% .025 160); padding:1rem; border-radius:1rem; }
+  #onboarding input { width:auto; accent-color:var(--accent); }
+  #onboarding label { display:block; padding:.4rem; }
   nav, aside { position:sticky; top:0; height:100vh; overflow:auto; box-sizing:border-box;
     padding:2rem 1.4rem; font-size:.9rem; }
   nav { background:var(--wash); }
@@ -87,9 +92,19 @@ HELP_HTML_TEMPLATE = """<!DOCTYPE html>
   @media(max-width:700px) { body { display:block; } nav { position:static; height:32vh; } }
 </style>
 <body>
+<header>
+<a href="#onboarding">Quick Start &amp; Onboarding</a>
+<a href="#cli">CLI &amp; Tools Reference</a>
+<a href="#how-to">Training &amp; Security Guides</a>
+</header>
 <nav id="sidebar"><strong>Ouros Help Center</strong>
 <button id="openSearch">Search manuals · ⌘K / Ctrl+K</button></nav>
-<main><h1 id="docTitle"></h1><article id="articleBody"></article></main>
+<main><section id="onboarding">
+<h2>Model Onboarding</h2>
+<label><input type="checkbox"> Choose a model in <a id="manager">Command Center · Intelligence (Model Lifecycle)</a></label>
+<label><input type="checkbox"> Start the model and verify locally <code id="verify"></code></label>
+<label><input type="checkbox"> Run a training or eval walkthrough from the guides</label>
+</section><h1 id="docTitle"></h1><article id="articleBody"></article></main>
 <aside><strong>On this page</strong><div id="toc"></div></aside>
 <dialog id="searchModal">
 <input id="query" type="search" autofocus aria-label="Search manuals" placeholder="Search manuals">
@@ -97,6 +112,8 @@ HELP_HTML_TEMPLATE = """<!DOCTYPE html>
 </dialog>
 <script>
 const byId = id => document.getElementById(id);
+byId('manager').href = 'http://127.0.0.1:__DASH__/#intelligence';
+byId('verify').textContent = 'curl -fsS http://127.0.0.1:__MODEL__/v1/models';
 const article = byId('articleBody'), toc = byId('toc'), modal = byId('searchModal');
 const query = byId('query'), results = byId('results'), links = new Map();
 const groups = {'tutorials':'Tutorials','how-to':'How-To Guides','reference':'Reference',
@@ -190,6 +207,7 @@ async function init() {
   const catalog = await (await fetch('/api/catalog')).json();
   for (const [category,title] of Object.entries(groups)) {
     const heading = document.createElement('h2');
+    heading.id = category;
     heading.textContent = title;
     byId('sidebar').append(heading);
     for (const doc of catalog) {
@@ -212,16 +230,33 @@ async function init() {
 init().catch(() => byId('docTitle').textContent = 'Unable to load catalog');
 
 byId('openSearch').onclick = () => modal.showModal();
+document.addEventListener('keydown', event => {
+  if ((event.key === '/' && !modal.open && !event.target.closest('input,textarea,[contenteditable]')) ||
+      (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    if (!modal.open) modal.showModal();
+    query.focus();
+  }
+});
 let searchVersion = 0;
 query.oninput = async () => {
   const version = ++searchVersion;
   results.replaceChildren();
   if (!query.value.trim()) return;
+  for (const step of byId('onboarding').querySelectorAll('label')) {
+    if (!step.textContent.toLowerCase().includes(query.value.trim().toLowerCase())) continue;
+    const button = document.createElement('button');
+    button.textContent = step.textContent;
+    button.setAttribute('role','option');
+    button.setAttribute('aria-selected',String(!results.children.length));
+    button.onclick = () => { modal.close(); step.querySelector('input').focus(); };
+    results.append(button);
+  }
   try {
     const response = await fetch('/api/search?q=' + encodeURIComponent(query.value));
     const data = await response.json();
     if (version !== searchVersion) return;
-    if (!data.results.length) results.textContent = 'No results';
+    if (!data.results.length && !results.children.length) results.textContent = 'No results';
     for (const doc of data.results) {
       const button = document.createElement('button');
       button.setAttribute('role','option');
@@ -237,7 +272,11 @@ query.oninput = async () => {
       results.append(button);
     }
   } catch {
-    if (version === searchVersion) results.textContent = 'Search unavailable';
+    if (version !== searchVersion) return;
+    const status = document.createElement('small');
+    status.setAttribute('role', 'status');
+    status.textContent = 'Live document search unavailable';
+    results.append(status);
   }
 };
 modal.onkeydown = event => {
@@ -543,7 +582,9 @@ class HelpHandler(http.server.BaseHTTPRequestHandler):
             payload = (REPO_ROOT / url.path[1:]).read_bytes()
         elif url.path in ("/", "/index.html"):
             content_type = "text/html; charset=utf-8"
-            payload = HELP_HTML_TEMPLATE.encode()
+            import os
+            page = HELP_HTML_TEMPLATE.replace("__DASH__", str(int(os.environ.get("DASHBOARD_PORT", "8889"))))
+            payload = page.replace("__MODEL__", str(int(os.environ.get("LLAMA_PORT", "8080")))).encode()
         elif url.path in ("/health", "/api/catalog", "/api/search", "/api/doc"):
             docs = discover_docs()
             if url.path == "/health":
