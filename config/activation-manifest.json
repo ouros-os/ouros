@@ -813,6 +813,22 @@
       ]
     },
     {
+      "feature": "Dashboard model promotion verification",
+      "entrypoint": "scripts/security/ouros-model-verify",
+      "live_caller": "dashboard/backend/api/routes/models.py",
+      "enable": "mySystem.roles.aiStack.enable",
+      "health_signal": "dashboard/backend/api/routes/models.py:_verify_promotion",
+      "state": "promote, promote/stream and rollback require verification. Dashboard unit PATH and AppArmor ix wired. Host activation pending next nixos-rebuild switch",
+      "observed_by": "scripts/testing/test-ouros-model-verify.py",
+      "consumers": [
+        {
+          "path": "dashboard/backend/api/routes/models.py",
+          "kind": "route",
+          "ref": "ouros-model-verify"
+        }
+      ]
+    },
+    {
       "feature": "Capability Model Registry & GGUF Onboarding Tool (config/model-registry.json + aq-model-adopt + GET /api/models/local-perf registry_slots)",
       "entrypoint": "scripts/ai/aq-model-adopt",
       "live_caller": "nix/modules/core/ouros-cli.nix",

@@ -205,6 +205,10 @@
       cryptography
     ]);
   dashboardPathPackages = [
+    (pkgs.writeShellScriptBin "ouros-model-verify" ''
+      export OUROS_MODEL_TRUST_POLICY=${../../../config/model-trust-policy.json}
+      exec ${dashboardPython}/bin/python3 ${../../../scripts/security/ouros-model-verify} "$@"
+    '')
     pkgs.ripgrep
     pkgs.bash
     pkgs.coreutils

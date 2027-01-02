@@ -8,7 +8,9 @@ import stat
 import struct
 from pathlib import Path
 
-POLICY = Path(__file__).resolve().parents[2] / "config/model-trust-policy.json"
+POLICY = Path(os.environ["OUROS_MODEL_TRUST_POLICY"]) if os.getenv("OUROS_MODEL_TRUST_POLICY") else (
+    Path(__file__).resolve().parents[2] / "config/model-trust-policy.json"
+)
 WIDTH = (1, 1, 2, 2, 4, 4, 4, 1, 0, 0, 8, 8, 8)
 
 

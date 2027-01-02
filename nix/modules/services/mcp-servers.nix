@@ -3000,6 +3000,9 @@ in {
 
             /nix/store/**/bin/rg ix,
             /nix/store/**/bin/ouros-grade ix,
+            /nix/store/*-ouros-*/bin/ouros-model-verify ix,
+            /nix/store/*-ouros-*/bin/.ouros-model-verify-wrapped ix,
+            /nix/store/*-ouros-model-verify*/bin/ouros-model-verify ix,
             /nix/store/**/bin/gitleaks ix,
             /nix/store/*-coreutils-*/bin/coreutils ix,
             /var/lib/ai-stack/flush/latest.json r,

@@ -58,6 +58,9 @@
       install -m 0755 ${../../../scripts/system/ouros-proto-sync} "$out/bin/ouros-proto-sync"
       install -m 0755 ${../../../scripts/system/ouros-welcome} "$out/bin/ouros-welcome"
       install -m 0755 ${../../../scripts/system/ouros-starter} "$out/bin/ouros-starter"
+      makeWrapper ${pkgs.python3}/bin/python3 "$out/bin/ouros-model-verify" \
+        --add-flags ${../../../scripts/security/ouros-model-verify} \
+        --set-default OUROS_MODEL_TRUST_POLICY ${../../../config/model-trust-policy.json}
       install -m 0755 ${../../../scripts/security/ouros-sanitize} "$out/bin/ouros-sanitize"
       install -m 0755 ${../../../scripts/security/ouros-exploit-closure-rehearsal} "$out/bin/ouros-exploit-closure-rehearsal"
       install -m 0755 ${../../../scripts/security/ouros-privacy-optout} "$out/bin/ouros-privacy-optout"
