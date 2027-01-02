@@ -1,0 +1,12 @@
+{
+  "append_checks": {
+    "tests-aq": {
+      "tests": [
+        "scripts/testing/test-workflow-privilege-escape.py"
+      ],
+      "paths": [
+        "scripts/testing/test-workflow-privilege-escape.py"
+      ]
+    }
+  }
+}

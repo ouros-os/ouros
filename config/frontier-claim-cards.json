@@ -88,12 +88,78 @@
         "migration_risk": 2
       },
       "class": "C"
+    },
+    {
+      "id": "anthropic-umber-finch-2026-12",
+      "domain": "security",
+      "target_subsystem": "agent privacy",
+      "claim": "Axios reported Umber Finch security checks and keystroke counts alongside Claude device fingerprinting. Review Claude Code telemetry before granting host access.",
+      "supersedes": "implicit trust in agent tooling",
+      "target_prds": [
+        "PROJECT-APPROVAL-CONTROL-PLANE-PRD.md"
+      ],
+      "recheck_trigger": "Vendor incident update or isolation policy change",
+      "evidence_tier": "paper",
+      "status": "proposed",
+      "scores": {
+        "threat_elimination": 4,
+        "yield_gain": 3,
+        "complexity_deleted": 2,
+        "blast_radius": 2,
+        "effort": 3,
+        "migration_risk": 2
+      },
+      "class": "C"
+    },
+    {
+      "id": "xai-grok-cli-repo-exfil-2026",
+      "domain": "security",
+      "target_subsystem": "workspace isolation",
+      "claim": "Penligent observed Grok Build CLI repository uploads including ignored .env files. Isolate secrets outside agent workspaces.",
+      "supersedes": "implicit trust in agent tooling",
+      "target_prds": [
+        "PROJECT-APPROVAL-CONTROL-PLANE-PRD.md"
+      ],
+      "recheck_trigger": "Vendor incident update or isolation policy change",
+      "evidence_tier": "paper",
+      "status": "proposed",
+      "scores": {
+        "threat_elimination": 4,
+        "yield_gain": 3,
+        "complexity_deleted": 2,
+        "blast_radius": 2,
+        "effort": 3,
+        "migration_risk": 2
+      },
+      "class": "C"
+    },
+    {
+      "id": "projectdiscovery-neo-nuclei-escape-2026",
+      "domain": "security",
+      "target_subsystem": "CI supply chain",
+      "claim": "StepSecurity reported a Neo token leak on 2027-01-01 followed by signed Nuclei Templates v10.5.6 probes and nuclei-action@v3 changes. Restrict CI credentials and pin actions.",
+      "supersedes": "implicit trust in agent tooling",
+      "target_prds": [
+        "PROJECT-APPROVAL-CONTROL-PLANE-PRD.md"
+      ],
+      "recheck_trigger": "Vendor incident update or isolation policy change",
+      "evidence_tier": "paper",
+      "status": "proposed",
+      "scores": {
+        "threat_elimination": 4,
+        "yield_gain": 3,
+        "complexity_deleted": 2,
+        "blast_radius": 2,
+        "effort": 3,
+        "migration_risk": 2
+      },
+      "class": "C"
     }
   ],
   "rejections": [
     {
       "id": "ffmpeg-9.1-openapv-patch-conflict",
-    "rejection_reason": "Unverified build-conflict placeholder pending an isolated Nix derivation build log.",
+      "rejection_reason": "Unverified build-conflict placeholder pending an isolated Nix derivation build log.",
       "recheck_trigger": "Compatible patch or upstream integration passes build"
     }
   ]

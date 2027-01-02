@@ -150,7 +150,8 @@ class Triage(unittest.TestCase):
         self.assertIn("effort", self.cli("--check", fail=True))
 
     def test_rank(self):
-        cards = self.data["cards"]
+        cards = self.data["cards"][:4]
+        self.data["cards"] = cards
         for card, tier, effort in zip(cards, "ABBA", (5, 2, 1, 4), strict=True):
             card["class"] = tier
             card["scores"]["effort"] = effort
