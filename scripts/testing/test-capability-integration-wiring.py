@@ -59,7 +59,7 @@ def test_hint_rules_fire():
 
 
 def test_aq_prime_points_at_tools():
-    t = (ROOT / "scripts/ai/aq-prime").read_text()
+    t = (ROOT / "scripts/ai/ouros-prime").read_text()
     assert "workflow_blueprints" in t and "tooling_manifest" in t
 
 

@@ -144,7 +144,10 @@
       mkdir -p "$scripts"
       cp -R ${../../../scripts/ai/lib} "$scripts/lib"
       install -m 0755 ${../../../scripts/ai/_aq-qa-bash} "$scripts/_aq-qa-bash"
-      for cmd in workspace land alerts health-spider approve review reject defer rsi qa report hints resume session-start tracker; do
+      for cmd in qa hints prime resume; do
+        install -m 0755 ${../../../scripts/ai}/ouros-$cmd "$scripts/ouros-$cmd"
+      done
+      for cmd in workspace land alerts health-spider approve review reject defer rsi qa report hints prime resume session-start tracker; do
         command="aq-$cmd"
         if [ "$cmd" = tracker ]; then
           command=aq-pm-tracker

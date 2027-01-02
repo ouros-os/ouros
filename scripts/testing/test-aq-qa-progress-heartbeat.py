@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-AQ_QA = ROOT / "scripts/ai/aq-qa"
+AQ_QA = ROOT / "scripts/ai/ouros-qa"
 AQ_QA_BASH = ROOT / "scripts/ai/_aq-qa-bash"
 QA = ROOT / "scripts/ai/_aq-qa-bash"
 TIER0 = ROOT / "scripts/governance/tier0-validation-gate.sh"

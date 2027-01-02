@@ -187,8 +187,8 @@ _post "docs/archive/root-docs/AI-STACK-QA-PLAN.md"            "QA Plan (docs/arc
 
 # --- Custom tooling scripts (indexed for RAG retrieval during QA/dev sessions) ---
 PROJECT="dev-tools"
-_post "scripts/ai/aq-qa"                   "QA Phase Runner (aq-qa)"             "${REPO_ROOT}/scripts/ai/aq-qa"            "text/x-shellscript"
-_post "scripts/ai/aq-hints"                "Workflow Hints CLI (aq-hints)"        "${REPO_ROOT}/scripts/ai/aq-hints"         "text/x-shellscript"
+_post "scripts/ai/ouros-qa"                   "QA Phase Runner (aq-qa)"             "${REPO_ROOT}/scripts/ai/ouros-qa"            "text/x-shellscript"
+_post "scripts/ai/ouros-hints"                "Workflow Hints CLI (aq-hints)"        "${REPO_ROOT}/scripts/ai/ouros-hints"         "text/x-shellscript"
 _post "scripts/ai/aq-report"              "AI Stack Report (aq-report)"          "${REPO_ROOT}/scripts/ai/aq-report"        "text/x-shellscript"
 _post "scripts/ai/aq-prompt-eval"         "Prompt Eval CLI (aq-prompt-eval)"     "${REPO_ROOT}/scripts/ai/aq-prompt-eval"   "text/x-shellscript"
 _post "scripts/ai/aq-gaps"                "Gap Detection CLI (aq-gaps)"          "${REPO_ROOT}/scripts/ai/aq-gaps"          "text/x-shellscript"

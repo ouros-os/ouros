@@ -1,0 +1,20 @@
+{
+  "append_checks": {
+    "tests-aq": {
+      "paths": [
+        "scripts/ai/aq-qa",
+        "scripts/ai/aq-hints",
+        "scripts/ai/aq-prime",
+        "scripts/ai/aq-resume",
+        "scripts/ai/ouros-qa",
+        "scripts/ai/ouros-hints",
+        "scripts/ai/ouros-prime",
+        "scripts/ai/ouros-resume",
+        "scripts/testing/test-consol-ai-core.py"
+      ],
+      "tests": [
+        "scripts/testing/test-consol-ai-core.py"
+      ]
+    }
+  }
+}

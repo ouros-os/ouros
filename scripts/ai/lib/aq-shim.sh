@@ -23,6 +23,9 @@ _aq_shim_record() {
     [[ "$host" == /* ]] || host="$PWD/${host#./}"
     dir="${host%/*}"
     self="${host##*/}"
+    case "$self" in
+        ouros-qa) self=aq-qa ;;
+    esac
     if [[ "$dir" != */scripts/ai ]]; then
         host="$(readlink -f "$host" 2>/dev/null)" || return 0
         dir="${host%/*}"

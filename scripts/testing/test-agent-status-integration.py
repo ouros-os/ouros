@@ -130,7 +130,7 @@ def test_aq_hints_integration():
     """Test that aq-hints properly fetches and displays agent status."""
     print("\nTesting aq-hints integration...")
     
-    aq_hints_path = REPO_ROOT / "scripts/ai/aq-hints"
+    aq_hints_path = REPO_ROOT / "scripts/ai/ouros-hints"
     if not aq_hints_path.exists():
         print("✗ aq-hints script not found")
         return False

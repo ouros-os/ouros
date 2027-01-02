@@ -176,7 +176,7 @@ authorities:
       authority_during_rollback: "Typed Intent Lock plus the single aq-event append authority."
     projections:
       - {name: "RESUME.json (resume_projector per-field latest producer)", reader_path: "scripts/ai/lib/resume_projector.py", rebuild_source: "aq-event project resume over .agent/collaboration/a2a-events.jsonl plus legacy .agents/events history (first-ID-wins)"}
-      - {name: "PULSE.log", reader_path: "scripts/ai/aq-resume", rebuild_source: "aq-event project pulse"}
+      - {name: "PULSE.log", reader_path: "scripts/ai/ouros-resume", rebuild_source: "aq-event project pulse"}
     ordering_revision: "resume projector uses per-field latest producer time (resume_projector.py:70,111); replay can erase direct-only state"
     provenance_freshness: "event ts per field; direct writes lack event provenance"
     bypasses:
@@ -740,8 +740,6 @@ boundary_exceptions:
   - {path: "scripts/ai/aq-greenlight", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "f3b0e11d4171ab6aedf22258d3541ee392cabf93b82c6141e1d73ada9e3aa6fd"}
   - {path: "scripts/ai/aq-help-center", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "1ec458bb1dc990d87db76e102a16ca5a6f609b2cd957b643819019f654af451b"}
   - {path: "scripts/ai/aq-hermetic-eval", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "233c62e1835dda07273c05407ce3532db02c925cb32a9be13a26a8558c4e7fe3"}
-  - {path: "scripts/ai/aq-hints", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "65e847f22cc65cd9dd5c6ca45b1bc4e168d37a564e6ff380786d70ded0bd7a3a"}
-  - {path: "scripts/ai/aq-hints", kind: http, count: 5, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "65e847f22cc65cd9dd5c6ca45b1bc4e168d37a564e6ff380786d70ded0bd7a3a"}
   - {path: "scripts/ai/aq-hook-post-tool", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "fd6410999afe757c450512bbf0fe0f6643ff124d680ef244e891b9c03f1d52d1"}
   - {path: "scripts/ai/aq-hook-session-start", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "8bfc55d28edf40aa6f8adde242e6966c653310338871e0c0f8fe5aadc716da47"}
   - {path: "scripts/ai/aq-hook-stop", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "7c54e92435c0839839cb08c4404ffcf0abe67f163386f3a64f0fb34ebe16ebb0"}
@@ -790,8 +788,6 @@ boundary_exceptions:
   - {path: "scripts/ai/aq-payload-audit", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "bca6a32ac8c65ab2268e14f44db63326dda2ec3fb13f3f73c5eaa3528fff2f38"}
   - {path: "scripts/ai/aq-plans-index", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "655b9e632bbcc4732fd5c92e211c12424979b1424988473f45486c7de42733fb"}
   - {path: "scripts/ai/aq-pm-tracker", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "fa56e42d75ad41fc42e7c83fd1e2318aa621140bb2a63b22549cc180e963e8d5"}
-  - {path: "scripts/ai/aq-prime", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "d060ba18f38ea01e4c344250f8231052fa283984d2dc54ba8f5b94beffa844c8"}
-  - {path: "scripts/ai/aq-prime", kind: http, count: 3, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "d060ba18f38ea01e4c344250f8231052fa283984d2dc54ba8f5b94beffa844c8"}
   - {path: "scripts/ai/aq-prm-eval", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "8df6239629c023ece4618933b3b09d398bb6c072c17ff71693ee153fdeae10f1"}
   - {path: "scripts/ai/aq-prompt-compile", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "b1576c084ea07882586ed13841e6e0cd51751eee6ef450ccbd3db286a963a6eb"}
   - {path: "scripts/ai/aq-prompt-eval", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "7d1428edb468d037e392d6f4cc217637b0f9b6d0d2563105d9540fc01a8652fa"}
@@ -811,7 +807,6 @@ boundary_exceptions:
   - {path: "scripts/ai/aq-report", kind: http, count: 3, owner: K5, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "ab3db793a70137a17adf29779358084c05b1cacbd6e76d897424db6683567340"}
   - {path: "scripts/ai/aq-report", kind: import, count: 1, owner: K5, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "ab3db793a70137a17adf29779358084c05b1cacbd6e76d897424db6683567340"}
   - {path: "scripts/ai/aq-report-agent", kind: dynamic, count: 1, owner: K5, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "f71ab2c97142d8099fa1e32bec708f222789edecdcfad5bf033ed565dc454765"}
-  - {path: "scripts/ai/aq-resume", kind: dynamic, count: 1, owner: UNASSIGNED, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "dc68c3b276410f9d2aa640d3124880430df4974d4ee9d193975bc2e4537ca3a3"}
   - {path: "scripts/ai/aq-review", kind: dynamic, count: 1, owner: K3, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "cddfa99b83c85210af07579d857fd397188bda83526c35f86ff05bf84b1032c2"}
   - {path: "scripts/ai/aq-review-receipt", kind: dynamic, count: 1, owner: K3, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "ac1796b7fa44d9a19d0fcd704e069763493f8b973f8e96fa54a4e23b02fa9d0c"}
   - {path: "scripts/ai/aq-review-repairs", kind: dynamic, count: 1, owner: K3, reason: "S1 baseline of a pre-existing call; shrinks by slice", expiry: "2027-03-31", source_sha256: "56efaf54839d08829dc9012f789491e3ea52b1b9216a3c944b56127d91c56d20"}
