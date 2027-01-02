@@ -3691,6 +3691,11 @@ in {
     # Claude Code defaults its temp root to os.tmpdir() (/tmp, tmpfs here), which
     # wipes subagent transcripts and task outputs on reboot.
     CLAUDE_CODE_TMPDIR = claudeCodeTmpDir;
+    # Disable optional Claude traffic and telemetry.
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
+    DISABLE_TELEMETRY = "1";
+    DISABLE_ERROR_REPORTING = "1";
+    DO_NOT_TRACK = "1";
     # Rule 22 budget = 50k of GROWTH above the fixed first-request baseline. Measured baseline
     # is ~55k input tokens (system prompt + CLAUDE.md + tools), so 55% of a 200k window
     # (110k) is baseline + ~55k. Derived, UNVERIFIED until after home-manager switch: check
@@ -3706,6 +3711,10 @@ in {
   # Same value for GUI terminals and user units (environment.d), not only login shells.
   systemd.user.sessionVariables = {
     CLAUDE_CODE_TMPDIR = claudeCodeTmpDir;
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
+    DISABLE_TELEMETRY = "1";
+    DISABLE_ERROR_REPORTING = "1";
+    DO_NOT_TRACK = "1";
     CLAUDE_CODE_AUTO_COMPACT_WINDOW = "200000";
     CLAUDE_AUTOCOMPACT_PCT_OVERRIDE = "55"; # see the derivation above
     DOCKER_HOST = "unix://\${XDG_RUNTIME_DIR}/podman/podman.sock";

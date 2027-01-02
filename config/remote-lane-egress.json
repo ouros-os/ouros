@@ -81,6 +81,11 @@
     "172.16.0.0/12",
     "192.168.0.0/16"
   ],
+  "egress_anomaly_limits": {
+    "max_upload_bytes": 10485760,
+    "max_tx_rx_ratio": 20.0,
+    "min_tx_bytes_for_ratio": 32768
+  },
   "rate_budgets": {
     "hold_per_hour": 5,
     "flag_per_hour": 20,

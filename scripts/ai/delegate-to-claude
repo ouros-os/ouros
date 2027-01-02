@@ -34,6 +34,29 @@
 
 set -euo pipefail
 
+audit_egress_volume() {
+    local LC_ALL=C
+    local tx=${#1} rx verdict rc=0
+    if ! rx=$(wc -c < "$2"); then
+        echo '{"event":"claude_volume_error","reason":"output_size"}' >&2
+        return 0
+    fi
+    verdict=$(python3 "$(dirname "${BASH_SOURCE[0]}")/lib/remote_lane_egress.py" check-volume \
+        --lane claude --tx-bytes "$tx" --rx-bytes "$rx") || rc=$?
+    if [[ "$rc" == 2 ]] && verdict=$(python3 -c '
+import json, sys
+data = json.load(sys.stdin)
+if not isinstance(data, dict) or data.get("outcome") != "hold":
+    sys.exit(1)
+print(json.dumps(data, allow_nan=False))
+' <<< "$verdict" 2>/dev/null); then
+        printf '{"event":"claude_volume_warning","tx_bytes":%s,"rx_bytes":%s,"verdict":%s}\n' \
+            "$tx" "$rx" "$verdict" >&2
+    elif [[ "$rc" != 0 ]]; then
+        printf '{"event":"claude_volume_error","exit_code":%s}\n' "$rc" >&2
+    fi
+}
+
 # Guard: sourcing this script directly (e.g. in nohup subshell) should not
 # re-execute the arg parser.
 [[ "${BASH_SOURCE[0]}" == "$0" ]] || return 0
@@ -66,6 +89,10 @@ export AQ_DELEGATION_DIR="$DELEGATION_DIR"
 export AQ_INSTANCE_LANE="claude"
 # Headless `claude -p` prints its last answer; a Stop-gate block would replace the delegate's report.
 export AQ_STOP_GATE=0
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export DISABLE_TELEMETRY=1
+export DISABLE_ERROR_REPORTING=1
+export DO_NOT_TRACK=1
 OUTPUTS_DIR="$DELEGATION_DIR/outputs"
 REGISTRY="$DELEGATION_DIR/registry.jsonl"
 CLAUDE_BIN="${CLAUDE_BIN:-$HOME/.local/bin/claude}"
@@ -184,7 +211,7 @@ PYEOF
 # (config/remote-lane-egress.json) before launching the external CLI.
 egress_gate_eval() {
     local lane="$1" target_host="${2:-}" target_port="${3:-443}"
-    local egress_tool="$SCRIPT_DIR/lib/remote_lane_egress.py"
+    local egress_tool="$(dirname "${BASH_SOURCE[0]}")/lib/remote_lane_egress.py"
     local verdict rc=0
     if [[ -f "$egress_tool" ]]; then
         verdict="$(python3 "$egress_tool" "$lane" "$target_host" "$target_port" 2>/dev/null)" || rc=$?
@@ -584,6 +611,7 @@ scripts/ai/aq-ledger finding --id ${id} --kind <root_cause|fix|test|fact> --fact
         wait "$HEARTBEAT_PID" 2>/dev/null || true
         # unresolved: leave PROVIDER_PID set; the EXIT trap retries, records cleanup_unresolved, keeps the slot
         pgroup_stop_verified "$provider_pid" || exit 70
+        audit_egress_volume "$full_prompt" "$output_file"
         HEARTBEAT_PID=""; PROVIDER_PID=""; TAIL_PID=""
         # Free the slot before the terminal row is visible (see worker); a slot-less
         # --force-budget run has SLOT_FD empty and release is a no-op.

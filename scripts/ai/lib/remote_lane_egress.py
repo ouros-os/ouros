@@ -9,6 +9,7 @@ from __future__ import annotations
 import collections
 import ipaddress
 import json
+import math
 import os
 import re
 import socket
@@ -69,6 +70,33 @@ def is_raw_ip(host: str) -> bool:
         return True
     except (OSError, ValueError):
         return False
+
+
+def check_egress_volume_anomaly(lane: str, tx_bytes: int, rx_bytes: int,
+                                policy: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Evaluate one transfer independently of destination authorization."""
+    try:
+        if policy is None:
+            policy = json.loads(DEFAULT_CONFIG.read_text())
+        limits = policy["egress_anomaly_limits"]
+        maximum = limits["max_upload_bytes"]
+        minimum = limits["min_tx_bytes_for_ratio"]
+        ratio = limits["max_tx_rx_ratio"]
+        if (any(type(value) is not int or value < 0 for value in
+                (tx_bytes, rx_bytes, maximum, minimum))
+                or type(ratio) not in (int, float) or not math.isfinite(ratio) or ratio <= 0):
+            raise ValueError("Invalid egress counters or limits")
+        if tx_bytes > maximum:
+            reason = "EGR_UPLOAD_LIMIT"
+        elif tx_bytes >= minimum and tx_bytes / max(rx_bytes, 1) > ratio:
+            reason = "EGR_TX_RX_RATIO"
+        else:
+            return {"lane": lane, "action": "none", "outcome": "allow",
+                    "alert": False, "reason_code": "EGR_VOLUME_OK", "collapsed": False}
+    except (OSError, ValueError, TypeError, KeyError, OverflowError):
+        reason = "EGR_VOLUME_INVALID"
+    return {"lane": lane, "action": "hold", "outcome": "hold",
+            "alert": True, "reason_code": reason, "collapsed": False}
 
 
 class EgressRulesEngine:
@@ -201,6 +229,17 @@ def check_egress_cli(lane: str, host: str, port: int = 443) -> int:
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:2] == ["check-volume"]:
+        import argparse
+
+        parser = argparse.ArgumentParser(prog=f"{sys.argv[0]} check-volume")
+        parser.add_argument("--lane", required=True)
+        parser.add_argument("--tx-bytes", required=True, type=int)
+        parser.add_argument("--rx-bytes", required=True, type=int)
+        args = parser.parse_args(sys.argv[2:])
+        verdict = check_egress_volume_anomaly(args.lane, args.tx_bytes, args.rx_bytes)
+        print(json.dumps(verdict))
+        sys.exit(2 if verdict["outcome"] == "hold" else 0)
     if len(sys.argv) < 2:
         print(f"Usage: {sys.argv[0]} <lane> [dest_host] [dest_port]", file=sys.stderr)
         sys.exit(3)

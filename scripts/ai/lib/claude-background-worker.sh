@@ -11,6 +11,17 @@ role="$6"
 prompt="$7"
 shift 7
 
+# The worker receives the rendered prompt as the argument following -p.
+source "$(dirname "${BASH_SOURCE[0]}")/../delegate-to-claude"
+set +e
+full_prompt=""
+for ((i = 1; i < $#; i++)); do
+    if [[ "${!i}" == -p ]]; then
+        full_prompt="${@:i+1:1}"
+        break
+    fi
+done
+
 start_ms="$(date +%s%3N 2>/dev/null || echo 0)"
 
 # Registry update under flock + atomic replace: reg_update key=value...
@@ -130,6 +141,7 @@ kill "$hb" 2>/dev/null || true
 # lingering group members must be gone before the slot frees; unresolved = fail closed, never "done"
 pgroup_stop_verified "$child" || cleanup_unresolved "after provider exit $exit_code"
 release_slot_fd
+audit_egress_volume "$full_prompt" "$output_file"
 end_ms="$(date +%s%3N 2>/dev/null || echo 0)"
 latency_ms=$(( end_ms - start_ms ))
 prompt_brief="${prompt:0:100}"

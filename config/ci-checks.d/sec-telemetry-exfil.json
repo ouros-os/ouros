@@ -1,0 +1,16 @@
+{
+  "append_checks": {
+    "tests-aq": {
+      "tests": [
+        "scripts/testing/test-sec-telemetry-exfil.py"
+      ],
+      "paths": [
+        "nix/home/base.nix",
+        "scripts/ai/delegate-to-claude",
+        "config/remote-lane-egress.json",
+        "scripts/ai/lib/remote_lane_egress.py",
+        "scripts/testing/test-sec-telemetry-exfil.py"
+      ]
+    }
+  }
+}
