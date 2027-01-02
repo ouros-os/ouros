@@ -483,11 +483,11 @@
       ]
     },
     {
-      "feature": "Delegation yield telemetry (aq-yield-report) and live behavioral oracle (aq-live-oracle)",
+      "feature": "Delegation yield telemetry (aq-yield-report) and live behavioral oracle (ouros-live-oracle)",
       "entrypoint": "scripts/ai/aq-yield-report",
       "live_caller": "scripts/ai/aq-workspace",
       "enable": null,
-      "health_signal": "scripts/testing/aq-live-oracle:main",
+      "health_signal": "scripts/testing/ouros-live-oracle:main",
       "state": "on: wired via aq-workspace yield|oracle and live-verified on hyperd (9/9 oracle probes PASS).",
       "observed_by": "scripts/testing/test-aq-live-oracle-and-yield.py",
       "consumers": [
@@ -1046,18 +1046,18 @@
       ]
     },
     {
-      "feature": "Automated Bare-Metal DR & Chaos Resilience Drill (aq-dr-drill)",
-      "entrypoint": "scripts/testing/aq-dr-drill",
+      "feature": "Automated Bare-Metal DR & Chaos Resilience Drill (ouros-dr-drill)",
+      "entrypoint": "scripts/testing/ouros-dr-drill",
       "live_caller": "nix/modules/core/ouros-cli.nix",
       "enable": null,
-      "health_signal": "scripts/testing/aq-dr-drill:run_drill",
+      "health_signal": "scripts/testing/ouros-dr-drill:run_drill",
       "state": "on: packaged in ouros-cli.nix (ourosCliPkg, mySystem.branding.enable defaults to true); runs 5 non-destructive resilience checks (ouros-install-vm-luks flake eval, boot generation rollback readiness, state inventory, live circuit-breaker/health probes, and in-memory Rule 18 lane failover simulation).",
-      "observed_by": "aq-dr-drill --json; scripts/testing/test-dr-drill.py",
+      "observed_by": "ouros-dr-drill --json; scripts/testing/test-dr-drill.py",
       "consumers": [
         {
           "path": "nix/modules/core/ouros-cli.nix",
           "kind": "caller",
-          "ref": "aq-dr-drill"
+          "ref": "ouros-dr-drill"
         },
         {
           "path": "scripts/testing/test-dr-drill.py",
